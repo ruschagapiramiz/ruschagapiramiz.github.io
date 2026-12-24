@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="uz">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Rusça gapiramiz!</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{min-height:100vh;display:flex;flex-direction:column;font:700 18px/1.5 ui-rounded,"Segoe UI",Roboto,Arial,sans-serif;text-align:center;background:var(--b);color:var(--t)}
+main{flex:1;display:grid;place-content:center;justify-items:center;gap:16px;padding:32px 20px}
+.k{background:var(--a);color:var(--c);padding:6px 20px;border-radius:30px;font-size:16px}
+h1{font-size:clamp(34px,10vw,56px);line-height:1.1;font-weight:900}
+p{max-width:24em}
+footer{background:var(--a);color:var(--c);padding:18px;font-size:20px;font-weight:900}
+.b1{--b:#FFC928;--t:#5A2A00;--a:#D92B3A;--c:#fff}
+.b2{--b:#0F86BD;--t:#fff;--a:#143C73;--c:#FFD43B}
+.b3{--b:#12234A;--t:#F0ECE0;--a:#D3A941;--c:#0E1C36}
+</style>
+<body class="b1">
+<main id="m"></main>
+<footer>Rusça gapiramiz!</footer>
+<script src="havolalar.js"></script>
+<script>
+const NOM = ["", "Birinçi sözlarim", "Har kunim", "Erkin suhbat"];
+const kod = location.search.slice(1).split("&")[0], q = MAVZULAR[kod], m = document.getElementById("m");
+const qosh = (t, s, c) => { const e = document.createElement(t); e.textContent = s; if (c) e.className = c; m.append(e); };
+if (q && /^https:\/\//.test(q[1])) location.replace(q[1]);
+else if (q) {
+  const b = kod[0];
+  document.body.className = "b" + b;
+  qosh("span", b + "-kitob · " + NOM[b], "k");
+  qosh("h1", q[0]);
+  qosh("p", "Bu mavzuning video va audiosi tez orada şu yerda böladi.");
+} else {
+  qosh("h1", "Rusça gapiramiz!");
+  qosh("p", "Kitobdagi QR kodni telefon kamerasi bilan oçing, kerakli mavzu şu yerda oçiladi.");
+}
+</script>
+</body>
+</html>
